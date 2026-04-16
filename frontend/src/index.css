@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4ede1;
+  --paper-deep: #e8dcc8;
+  --ink: #1f2430;
+  --ink-muted: #5f625f;
+  --ink-soft: #8a8178;
+  --accent: #b84d2c;
+  --accent-strong: #93381d;
+  --accent-soft: rgba(184, 77, 44, 0.26);
+  --accent-faint: rgba(184, 77, 44, 0.09);
+  --panel: rgba(255, 251, 245, 0.78);
+  --panel-strong: rgba(255, 248, 239, 0.92);
+  --line: rgba(79, 63, 44, 0.14);
+  --line-strong: rgba(79, 63, 44, 0.28);
+  --ring: rgba(184, 77, 44, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(184, 77, 44, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(47, 93, 98, 0.12), transparent 24%),
+    linear-gradient(180deg, var(--paper), #f8f4ec 58%, #efe2cf 100%);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(31, 36, 48, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 36, 48, 0.03) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at center, black, transparent 85%);
+  pointer-events: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
