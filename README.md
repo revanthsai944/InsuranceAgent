@@ -45,6 +45,59 @@ High-level request flow:
 5. The system stores the claim, extracted data, and decision in SQLite.
 6. The frontend loads the decision, trace, review status, and document previews.
 
+```mermaid
+flowchart LR
+    U[Operator / Claims Team] --> F[Frontend<br/>React + Vite]
+    F -->|POST /api/claims<br/>GET /api/claims<br/>GET /api/review-queue<br/>PATCH review status| A[FastAPI Backend]
+
+    subgraph Backend
+        A[API Layer<br/>backend/app/main.py]
+        S[ClaimService<br/>services/claims.py]
+        D[DocumentProcessor<br/>services/document_processing.py]
+        E[ClaimExtractor<br/>services/extraction.py]
+        J[Adjudicator<br/>services/adjudication.py]
+        P[Policy Loader<br/>policy.py]
+        DB[(SQLite<br/>claims + claim_documents)]
+        FS[File Storage<br/>backend/data/uploads]
+    end
+
+    A --> S
+    S --> FS
+    S --> D
+    S --> E
+    S --> J
+    S --> DB
+
+    subgraph Document Ingestion
+        PDF[PDFs]
+        IMG[Images]
+        TXT[Text / Markdown / Other]
+        PM[PyMuPDF]
+        MD[MarkItDown / plain text]
+        VLM[OpenAI-compatible Vision LLM]
+    end
+
+    PDF --> PM
+    IMG --> VLM
+    TXT --> MD
+    PM --> D
+    MD --> D
+    VLM --> D
+    VLM --> E
+
+    subgraph Rules and Inputs
+        DOCS[Docs/<br/>policy_terms.json<br/>test_cases.json<br/>sample_documents]
+    end
+
+    DOCS --> P
+    P --> J
+
+    J --> DEC[Decision Output<br/>APPROVED / PARTIAL / REJECTED / MANUAL_REVIEW<br/>with trace, notes, flags]
+    DB --> A
+    DEC --> A
+    A --> F
+```
+
 More detail is in [Docs/architecture.md](./Docs/architecture.md).
 
 ## Tech Stack
